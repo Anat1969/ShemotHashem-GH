@@ -7,15 +7,24 @@ export type Origin = 'mine' | 'deck' | 'ai'
 export type Card = { name_no: number; segula: string; insight: string; action: string; origin: Origin; updated_at?: string }
 export type SaveState = 'idle' | 'saving' | 'saved' | 'waiting'
 
-const LS = 'shem.cards', PEND = 'shem.pending'
+const LS = 'shem.cards', PEND = 'shem.pending', PR = 'shem.printed'
 const read = <T,>(k: string, d: T): T => { try { return JSON.parse(localStorage.getItem(k) || '') as T } catch { return d } }
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode */ } }
 
 let cards: Record<number, Card> = read(LS, {})
 const subs = new Set<() => void>()
-const emit = () => { write(LS, cards); subs.forEach((f) => f()) }
+let printed: number[] = read(PR, [])
+const emit = () => { write(LS, cards); write(PR, printed); subs.forEach((f) => f()) }
 export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f) } }
 export const getCards = () => cards
+export const getPrinted = () => printed
+
+/** Which cards are already on paper, so that a second print run brings only new ones. */
+export async function markPrinted(nos: number[], on = true) {
+  printed = on ? [...new Set([...printed, ...nos])].sort((a, b) => a - b) : printed.filter((x) => !nos.includes(x))
+  emit()
+  try { await fetch(`${URL_}/rest/v1/rpc/shem_mark_printed`, { method: 'POST', headers: H, body: JSON.stringify({ p_nos: nos, p_on: on }) }) } catch { /* kept on this device */ }
+}
 
 async function push(c: Card) {
   const r = await fetch(`${URL_}/rest/v1/rpc/shem_save_card`, { method: 'POST', headers: H,
@@ -42,6 +51,8 @@ export async function pull() {
     for (const c of rows) next[c.name_no] = c
     for (const no of pend) if (cards[no]) next[no] = cards[no]
     cards = next
+    const pr = await fetch(`${URL_}/rest/v1/shem_printed?select=name_no`, { headers: H })
+    if (pr.ok) printed = [...new Set([...((await pr.json()) as { name_no: number }[]).map((x) => x.name_no), ...printed])].sort((a, b) => a - b)
     emit()
   } catch { /* offline: keep the local copy */ }
 }

@@ -12,7 +12,7 @@ import Hafisa from './pages/Hafisa'
 const TABS = [
   { id: 'open', label: 'פתיחה' },
   { id: 'arig', label: 'האריג' },
-  { id: 'shem', label: 'החתך' },
+  { id: 'shem', label: 'סרגל הזמן' },
   { id: 'sadna', label: 'הסדנה' },
   { id: 'hafisa', label: 'החפיסה' },
   { id: 'ktuvim', label: 'כתובים' },
