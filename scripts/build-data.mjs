@@ -17,3 +17,18 @@ mkdirSync(new URL('../src/data/', import.meta.url), { recursive: true })
 writeFileSync(new URL('../src/data/verses.json', import.meta.url), JSON.stringify({ source: 'ספריא', version: version.versionTitle, verses }, null, 1))
 console.log('אומת: 3 פסוקים, 72 אותיות בכל אחד, שם 61 = ומב')
 for (const i of [0, 60, 71]) console.log(i + 1, [0, 1, 2].map((r) => { let k = r === 1 ? 71 - i : i; for (const w of verses[r].words) { if (k < w.c.length) return w.v; k -= w.c.length } }).join(' | '))
+
+// The 2003 viewpoint: 72 titles from the Kabbalah Centre's own list, and their letters must be our 72 names.
+{
+  const raw = JSON.parse(readFileSync(new URL('../data/kabbalah-centre-titles.raw.json', import.meta.url)))
+  const shown = JSON.parse(readFileSync(new URL('../src/data/berg2003.json', import.meta.url)))
+  const F = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' }, nz = (t) => [...t].map((c) => F[c] ?? c).join('')
+  const vs = JSON.parse(readFileSync(new URL('../src/data/verses.json', import.meta.url))).verses.map((v) => v.words.map((w) => w.c).join(''))
+  if (raw.names.length !== 72 || shown.names.length !== 72) throw new Error('2003 titles: need 72')
+  raw.names.forEach((n, i) => {
+    const ours = nz(vs[0][i] + [...vs[1]].reverse()[i] + vs[2][i])
+    if (n.letters && nz(n.letters) !== ours) throw new Error(`2003 titles: name ${n.no} is ${n.letters}, ours is ${ours}`)
+    if (shown.names[i].en !== n.title || !shown.names[i].he) throw new Error(`2003 titles: name ${n.no} differs from the raw file`)
+  })
+  console.log('2003 titles: 72, letters match')
+}

@@ -1,0 +1,467 @@
+{
+ "sources": [
+  {
+   "url": "https://onehouse.kabbalah.com/en/online-courses/lessons/2-recapturing-sparks/",
+   "what": "Kabbalah Centre (publisher of Berg's book) official course '72 - The Meditation Series' (2025): course playlist lists all 72 as 'N. Title'. Source of 'title'. No Hebrew letters; does not mention Yehuda Berg or the 2003 book."
+  },
+  {
+   "url": "https://www.brainscape.com/flashcards/72-names-300390/packs/685567",
+   "what": "Brainscape user flashcard deck '72 Names' (72 cards): Hebrew letters + number -> title. Source of 'letters' and of 'alt'/agree comparison. User-made, unattributed, some titles paraphrased."
+  },
+  {
+   "url": "https://www.brainscape.com/flashcards/72-names-reverse-9115510/packs/15941004",
+   "what": "Second Brainscape user deck '72 Names (Reverse)': title -> number. Used only as a cross-check (not in agree flag). Unattributed."
+  },
+  {
+   "url": "https://github.com/alt-magick/72-Names-of-God",
+   "what": "GitHub README listing 72 names with transliteration and descriptive phrases containing most titles. Cross-check only; read through a summarizing fetch, not verbatim. Unattributed."
+  }
+ ],
+ "note": "title = source 1 (Kabbalah Centre 2025 course). agree compares source 1 with source 2 ignoring case, punctuation, '&'/'and' and 'the'. None of the sources explicitly attributes the titles to Berg's 2003 book; the book's own table of contents could not be fetched. letters are copied as shown by source 2 (non-final letter forms, unverified).",
+ "names": [
+  {
+   "no": 1,
+   "letters": "והו",
+   "title": "Time Travel",
+   "agree": true
+  },
+  {
+   "no": 2,
+   "letters": "ילי",
+   "title": "Recapturing the Sparks",
+   "agree": true
+  },
+  {
+   "no": 3,
+   "letters": "סיט",
+   "title": "Creating Miracles",
+   "agree": false,
+   "alt": "Miracle making"
+  },
+  {
+   "no": 4,
+   "letters": "עלם",
+   "title": "Eliminating Negative Thoughts",
+   "agree": true
+  },
+  {
+   "no": 5,
+   "letters": "מהש",
+   "title": "Healing",
+   "agree": true
+  },
+  {
+   "no": 6,
+   "letters": "ללה",
+   "title": "Dream State",
+   "agree": true
+  },
+  {
+   "no": 7,
+   "letters": "אכא",
+   "title": "DNA of the Soul",
+   "agree": true
+  },
+  {
+   "no": 8,
+   "letters": "כהת",
+   "title": "Defusing Negative Energy and Stress",
+   "agree": false,
+   "alt": "Diffusing negative energy and stress. Messiah consciousness"
+  },
+  {
+   "no": 9,
+   "letters": "הזי",
+   "title": "Angelic Influences",
+   "agree": true
+  },
+  {
+   "no": 10,
+   "letters": "אלד",
+   "title": "Looks Can Kill",
+   "agree": false,
+   "alt": "Protection from evil eye"
+  },
+  {
+   "no": 11,
+   "letters": "לאו",
+   "title": "Banishing the Remnants of Evil",
+   "agree": true
+  },
+  {
+   "no": 12,
+   "letters": "ההע",
+   "title": "Unconditional Love",
+   "agree": true
+  },
+  {
+   "no": 13,
+   "letters": "יזל",
+   "title": "Heaven on Earth",
+   "agree": true
+  },
+  {
+   "no": 14,
+   "letters": "מבה",
+   "title": "Farewell to Arms",
+   "agree": true
+  },
+  {
+   "no": 15,
+   "letters": "הרי",
+   "title": "Long Range Vision",
+   "agree": true
+  },
+  {
+   "no": 16,
+   "letters": "הקם",
+   "title": "Dumping Depression",
+   "agree": true
+  },
+  {
+   "no": 17,
+   "letters": "לאו",
+   "title": "Great Escape",
+   "agree": true
+  },
+  {
+   "no": 18,
+   "letters": "כלי",
+   "title": "Fertility",
+   "agree": false,
+   "alt": "Fertility and manifestation"
+  },
+  {
+   "no": 19,
+   "letters": "לוו",
+   "title": "Dialing God",
+   "agree": true
+  },
+  {
+   "no": 20,
+   "letters": "פהל",
+   "title": "Victory Over Addictions",
+   "agree": false,
+   "alt": "Victory over addictions. Strength."
+  },
+  {
+   "no": 21,
+   "letters": "נלך",
+   "title": "Eradicate Plague",
+   "agree": true
+  },
+  {
+   "no": 22,
+   "letters": "ייי",
+   "title": "Stop Fatal Attraction",
+   "agree": true
+  },
+  {
+   "no": 23,
+   "letters": "מלה",
+   "title": "Sharing the Flame",
+   "agree": true
+  },
+  {
+   "no": 24,
+   "letters": "חהו",
+   "title": "Jealousy",
+   "agree": true
+  },
+  {
+   "no": 25,
+   "letters": "נתה",
+   "title": "Speak Your Mind",
+   "agree": true
+  },
+  {
+   "no": 26,
+   "letters": "האא",
+   "title": "Order From Chaos",
+   "agree": true
+  },
+  {
+   "no": 27,
+   "letters": "ירת",
+   "title": "Silent Partner",
+   "agree": false,
+   "alt": "Silent Partner - Tithing"
+  },
+  {
+   "no": 28,
+   "letters": "שאה",
+   "title": "Soulmate",
+   "agree": false,
+   "alt": "Soul Mate"
+  },
+  {
+   "no": 29,
+   "letters": "ריי",
+   "title": "Removing Hatred",
+   "agree": true
+  },
+  {
+   "no": 30,
+   "letters": "אום",
+   "title": "Building Bridges",
+   "agree": true
+  },
+  {
+   "no": 31,
+   "letters": "לכב",
+   "title": "Finish What You Start",
+   "agree": true
+  },
+  {
+   "no": 32,
+   "letters": "ושר",
+   "title": "Memories",
+   "agree": true
+  },
+  {
+   "no": 33,
+   "letters": "יחו",
+   "title": "Revealing the Dark Side",
+   "agree": false,
+   "alt": "Revealing the Darkside"
+  },
+  {
+   "no": 34,
+   "letters": "להח",
+   "title": "Forget Thyself",
+   "agree": true
+  },
+  {
+   "no": 35,
+   "letters": "כוק",
+   "title": "Sexual Energy",
+   "agree": true
+  },
+  {
+   "no": 36,
+   "letters": "מנד",
+   "title": "Fear(less)",
+   "agree": true
+  },
+  {
+   "no": 37,
+   "letters": "אני",
+   "title": "The Big Picture",
+   "agree": true
+  },
+  {
+   "no": 38,
+   "letters": "חעם",
+   "title": "Circuitry",
+   "agree": true
+  },
+  {
+   "no": 39,
+   "letters": "רהע",
+   "title": "Diamond in the Rough",
+   "agree": true
+  },
+  {
+   "no": 40,
+   "letters": "ייז",
+   "title": "Speaking the Right Words",
+   "agree": true
+  },
+  {
+   "no": 41,
+   "letters": "ההה",
+   "title": "Self Esteem",
+   "agree": true
+  },
+  {
+   "no": 42,
+   "letters": "מיכ",
+   "title": "Revealing the Concealed",
+   "agree": true
+  },
+  {
+   "no": 43,
+   "letters": "וול",
+   "title": "Defying Gravity",
+   "agree": true
+  },
+  {
+   "no": 44,
+   "letters": "ילה",
+   "title": "Sweetening Judgment",
+   "agree": true
+  },
+  {
+   "no": 45,
+   "letters": "סאל",
+   "title": "The Power of Prosperity",
+   "agree": true
+  },
+  {
+   "no": 46,
+   "letters": "ערי",
+   "title": "Absolute Certainty",
+   "agree": true
+  },
+  {
+   "no": 47,
+   "letters": "עשל",
+   "title": "Global Transformation",
+   "agree": true
+  },
+  {
+   "no": 48,
+   "letters": "מיה",
+   "title": "Unity",
+   "agree": true
+  },
+  {
+   "no": 49,
+   "letters": "והו",
+   "title": "Happiness",
+   "agree": true
+  },
+  {
+   "no": 50,
+   "letters": "דני",
+   "title": "Enough is Never Enough",
+   "agree": true
+  },
+  {
+   "no": 51,
+   "letters": "החש",
+   "title": "No Guilt",
+   "agree": true
+  },
+  {
+   "no": 52,
+   "letters": "עמם",
+   "title": "Passion",
+   "agree": true
+  },
+  {
+   "no": 53,
+   "letters": "ננא",
+   "title": "No Agenda",
+   "agree": true
+  },
+  {
+   "no": 54,
+   "letters": "נית",
+   "title": "Death of Death",
+   "agree": true
+  },
+  {
+   "no": 55,
+   "letters": "מבה",
+   "title": "Thought Into Action",
+   "agree": true
+  },
+  {
+   "no": 56,
+   "letters": "פוי",
+   "title": "Dispelling Anger",
+   "agree": true
+  },
+  {
+   "no": 57,
+   "letters": "נמם",
+   "title": "Listening To Your Soul",
+   "agree": false,
+   "alt": "Listen to your Soul"
+  },
+  {
+   "no": 58,
+   "letters": "ייל",
+   "title": "Letting Go",
+   "agree": true
+  },
+  {
+   "no": 59,
+   "letters": "הרח",
+   "title": "Umbilical Cord",
+   "agree": true
+  },
+  {
+   "no": 60,
+   "letters": "מצר",
+   "title": "Freedom",
+   "agree": true
+  },
+  {
+   "no": 61,
+   "letters": "ומב",
+   "title": "Water",
+   "agree": true
+  },
+  {
+   "no": 62,
+   "letters": "יהה",
+   "title": "Parent-Teacher, Not Preacher",
+   "agree": false,
+   "alt": "Parent/Teacher (Non Preacher)"
+  },
+  {
+   "no": 63,
+   "letters": "ענו",
+   "title": "Appreciation",
+   "agree": true
+  },
+  {
+   "no": 64,
+   "letters": "מחי",
+   "title": "Casting Yourself in a Favorable Light",
+   "agree": true
+  },
+  {
+   "no": 65,
+   "letters": "דמב",
+   "title": "Fear of God",
+   "agree": false,
+   "alt": "Fear/Awe of God"
+  },
+  {
+   "no": 66,
+   "letters": "מנק",
+   "title": "Accountability",
+   "agree": true
+  },
+  {
+   "no": 67,
+   "letters": "איע",
+   "title": "Great Expectations",
+   "agree": true
+  },
+  {
+   "no": 68,
+   "letters": "חבו",
+   "title": "Contacting Departed Souls",
+   "agree": true
+  },
+  {
+   "no": 69,
+   "letters": "ראה",
+   "title": "Lost and Found",
+   "agree": false,
+   "alt": "Lost and Found - Re'eh - To See"
+  },
+  {
+   "no": 70,
+   "letters": "יבמ",
+   "title": "Recognizing Design Beneath Disorder",
+   "agree": true
+  },
+  {
+   "no": 71,
+   "letters": "היי",
+   "title": "Prophecy & Parallel Universes",
+   "agree": true
+  },
+  {
+   "no": 72,
+   "letters": "מום",
+   "title": "Spiritual Cleansing",
+   "agree": true
+  }
+ ]
+}

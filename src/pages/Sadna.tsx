@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Field, go, nameOf, Sources, Tag, useCards } from '../ui'
+import { Ic } from '../icons'
 import { Flip } from '../card'
 import { EXAMPLES, names, todayNo } from '../names'
-import { askAI, removeCard, saveCard, type Card, type Origin, type SaveState } from '../cloud'
+import { askAI, removeCard, saveCard, type Card, type SaveState } from '../cloud'
 
-const ORIGINS: { id: Origin; label: string }[] = [{ id: 'mine', label: 'כתבתי בעצמי' }, { id: 'deck', label: 'מהחפיסה שלי' }, { id: 'ai', label: 'הצעת בינה' }]
 const STATE: Record<SaveState, string> = { idle: '', saving: 'שומר', saved: 'נשמר בענן', waiting: 'נשמר במכשיר, יישלח לענן' }
 
 export default function Sadna({ arg }: { arg: string }) {
@@ -15,6 +15,7 @@ export default function Sadna({ arg }: { arg: string }) {
   const [state, setState] = useState<SaveState>('idle')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [flash, setFlash] = useState(false)
   useEffect(() => { setC(cards[n.no] ?? blank); setState('idle'); setErr('') }, [n.no]) // eslint-disable-line
   useEffect(() => { if (state === 'idle' && cards[n.no]) setC(cards[n.no]) }, [cards]) // eslint-disable-line
 
@@ -23,7 +24,7 @@ export default function Sadna({ arg }: { arg: string }) {
     setBusy(true); setErr('')
     try { const o = await askAI({ letters: n.letters, words: n.words.map((w) => w.v), draft: [c.segula, c.insight].filter(Boolean).join(' ') })
       const lines = (t: string) => t.replace(/([.?])\s+/g, '$1\n').trim()
-      set({ segula: o.segula.replace(/\*\*/g, ''), insight: lines(o.insight), action: lines(o.action), origin: 'ai' }) }
+      set({ segula: o.segula.replace(/\*\*/g, ''), insight: lines(o.insight), action: lines(o.action), origin: 'ai' }); setFlash(true); setTimeout(() => setFlash(false), 1600) }
     catch (e) { setErr((e as Error).message) }
     setBusy(false)
   }
@@ -38,19 +39,20 @@ export default function Sadna({ arg }: { arg: string }) {
       </header>
       <ol className="steps">
         <li><b>1 · שם</b><div className="given"><span className="big heb">{n.letters}</span><Sources n={n} /></div></li>
-        <li><b>2 · סגולה</b><input value={c.segula} maxLength={120} onChange={(e) => set({ segula: e.target.value })} placeholder="כותרת של כמה מילים, בלי הבטחה" aria-label="סגולה" /></li>
-        <li><b>3 · תובנה</b><Field label="מה אפשר לקרוא בשלוש המילים יחד" value={c.insight} onChange={(v) => set({ insight: v })} max={1500} /></li>
-        <li><b>4 · פעולה</b><Field label="מעשה אחד קטן להיום" value={c.action} onChange={(v) => set({ action: v })} max={1500} /></li>
+        <li><b>2 · סגולה</b><Field label="כותרת של כמה מילים, בלי הבטחה" rows={1} value={c.segula} onChange={(v) => set({ segula: v.slice(0, 120), origin: c.origin === 'ai' ? 'mine' : c.origin })} max={120} /></li>
+        <li><b>3 · תובנה</b><Field label="מה אפשר לקרוא בשלוש המילים יחד" value={c.insight} onChange={(v) => set({ insight: v, origin: c.origin === 'ai' ? 'mine' : c.origin })} max={1500} /></li>
+        <li><b>4 · פעולה</b><Field label="מעשה אחד קטן להיום" value={c.action} onChange={(v) => set({ action: v, origin: c.origin === 'ai' ? 'mine' : c.origin })} max={1500} /></li>
       </ol>
       <div className="bar">
-        <div className="seg3" role="group" aria-label="מאיפה הכרטיס">{ORIGINS.map((o) => <button key={o.id} className={c.origin === o.id ? 'on' : ''} aria-pressed={c.origin === o.id} onClick={() => set({ origin: o.id })}>{o.label}</button>)}</div>
-        <button className="btn" onClick={suggest} disabled={busy}>{busy ? 'הבינה כותבת' : 'הצעה מהבינה'}</button>
+        <button className="btn ai" onClick={suggest} disabled={busy}><Ic k="spark" />{busy ? 'הבינה כותבת, כמה שניות' : 'שהבינה תציע, ואני אערוך'}</button>
+        <button className={`btn ghost ${c.origin === 'deck' ? 'on' : ''}`} aria-pressed={c.origin === 'deck'} onClick={() => set({ origin: c.origin === 'deck' ? 'mine' : 'deck' })}>הקלדתי מהחפיסה שלי</button>
         {EXAMPLES[n.no] && !cards[n.no] && <button className="btn ghost" onClick={example}>למלא מהדוגמה</button>}
         <span className="state" role="status">{err ? <span className="bad">{err}</span> : STATE[state]}</span>
       </div>
     </section>
     <aside className="out">
-      <Flip no={n.no} card={c.segula || c.insight || c.action ? c : null} side="b" />
+      <p className="hint">{busy ? 'הקלף מתמלא עוד רגע' : 'הקלף מתמלא תוך כדי כתיבה, הקלטה או הצעה'}</p>
+      <div className={busy ? 'wait' : flash ? 'flash' : ''}><Flip no={n.no} card={c.segula || c.insight || c.action ? c : null} side="b" still /></div>
       <div className="acts">
         <a className="btn" href={`#/hafisa/${n.no}`}>לשחק ולהדפיס בחפיסה</a>
         {cards[n.no] && <button className="btn ghost" onClick={() => { removeCard(n.no); setC(blank); setState('idle') }}>מחיקה</button>}

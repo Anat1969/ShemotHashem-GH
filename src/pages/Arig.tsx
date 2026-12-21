@@ -36,7 +36,7 @@ export default function Arig({ arg }: { arg: string }) {
         <p className="meta">שם <b>{sel.no}</b> מתוך 72 · גימטריה <b>{sel.gematria}</b>{sel.no === todayNo() && <> · <mark>השם של היום</mark></>}</p>
         <Sources n={sel} />
         <div className="acts">
-          <a className="btn" href={`#/shem/${sel.no}`}>החתך של השם</a>
+          <a className="btn" href={`#/shem/${sel.no}`}>סרגל הזמן של השם</a>
           <a className="btn ghost" href={`#/sadna/${sel.no}`}>{cards[sel.no] ? 'הכרטיס שלי' : 'לכתוב כרטיס'}</a>
         </div>
       </aside>

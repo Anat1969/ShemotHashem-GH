@@ -1,6 +1,7 @@
 import { createElement, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { LEVELS, names, type Level, type Name } from './names'
-import { getCards, subscribe } from './cloud'
+import { getCards, getPrinted, subscribe } from './cloud'
+import { Ic, type IconKey } from './icons'
 import { attachVoice } from './voice.js'
 
 export const go = (path: string) => { location.hash = path }
@@ -13,6 +14,8 @@ export function useRoute() {
 }
 
 export const useCards = () => useSyncExternalStore(subscribe, getCards)
+export const usePrinted = () => useSyncExternalStore(subscribe, getPrinted)
+export const LV_ICON: Record<Level, IconKey> = { fact: 'count', reading: 'book', guess: 'ask', imagine: 'spark' }
 
 export function useWidth() {
   const [w, setW] = useState(innerWidth)
@@ -27,11 +30,11 @@ export function Rich({ text }: { text: string }) {
   ))}</>
 }
 
-export const Tag = ({ level }: { level: Level }) => <span className={`tag lv-${level}`} title={LEVELS[level].hint}>{LEVELS[level].label}</span>
+export const Tag = ({ level }: { level: Level }) => <span className={`tag lv-${level}`} title={LEVELS[level].hint}><Ic k={LV_ICON[level]} />{LEVELS[level].label}</span>
 
 export function Legend() {
   return <div className="legend" aria-label="מקרא רמות הידע">{(Object.keys(LEVELS) as Level[]).map((l) => (
-    <span key={l}><i className={`dot lv-${l}`} />{LEVELS[l].label}<small>{LEVELS[l].hint}</small></span>
+    <span key={l} className={`lv-${l}`}><Ic k={LV_ICON[l]} />{LEVELS[l].label}<small>{LEVELS[l].hint}</small></span>
   ))}</div>
 }
 
@@ -49,7 +52,7 @@ export function Sources({ n }: { n: Name }) {
 }
 
 /** A textarea with a recording button under it. */
-export function Field({ label, value, onChange, rows = 3, max }: { label: string; value: string; onChange: (v: string) => void; rows?: number; max: number }) {
+export function Field({ label, value, onChange, rows = 2, max }: { label: string; value: string; onChange: (v: string) => void; rows?: number; max: number }) {
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => { if (ref.current) attachVoice(ref.current) }, [])
   return <label className="field"><span>{label}</span>
