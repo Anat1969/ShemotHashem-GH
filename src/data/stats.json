@@ -1,0 +1,20 @@
+{
+ "source": "ספריא, מקרא על פי המסורה",
+ "verses": 5846,
+ "with72": 76,
+ "median": 50,
+ "equalTriples": [
+  {
+   "book": "Genesis",
+   "chapter": 36,
+   "verse": 32,
+   "letters": 31
+  },
+  {
+   "book": "Exodus",
+   "chapter": 14,
+   "verse": 19,
+   "letters": 72
+  }
+ ]
+}
