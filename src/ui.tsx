@@ -45,8 +45,8 @@ export function Sources({ n }: { n: Name }) {
   return <ol className="src">{n.cells.map((c, i) => (
     <li key={i}>
       <b className="heb">{n.letters[i]}</b>
-      <span className="heb w">{n.words[i].v}</span>
-      <small>פסוק {['יט', 'כ', 'כא'][i]}, אות {i === 1 ? `${n.no} מהסוף` : n.no}</small>
+      <span className="heb w">{(n.words[i].v.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? [n.words[i].v]).map((ch, k) => (k === c.at ? <b key={k} className="took">{ch}</b> : ch))}</span>
+      <small>פסוק {['יט', 'כ', 'כא'][i]}, האות ה-{n.no} {i === 1 ? 'מסוף הפסוק' : 'בפסוק'}</small>
     </li>
   ))}</ol>
 }
