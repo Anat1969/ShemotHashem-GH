@@ -292,3 +292,5 @@ td { padding: 10px 8px; vertical-align: top; box-shadow: inset 0 1px 0 var(--lin
 .gap.g1 { height: 10px; } .gap.g2 { height: 22px; } .gap.g3 { height: 34px; }
 .stop .lb { padding: 8px 14px; font-size: 14px; } .stop .lb .seg { font-size: 18px; } .stop .src { grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 22px; } .stop .src li { grid-template-columns: auto auto; gap: 6px; } .stop .src small { grid-column: 1 / -1; }
 .p-shem .who .big { font-size: clamp(56px, 7vw, 96px); }
+
+.src .w .took { font-size: inherit; font-weight: 700; background: linear-gradient(transparent 58%, var(--marker) 58%); }
