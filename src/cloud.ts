@@ -32,13 +32,17 @@ async function push(c: Card) {
   if (!r.ok) throw new Error(String(r.status))
 }
 
-async function flush(): Promise<boolean> {
+/** One request at a time, in order, so that a delete can never be overtaken by an older save. */
+let chain: Promise<unknown> = Promise.resolve()
+const inOrder = <T,>(f: () => Promise<T>): Promise<T> => { const p = chain.then(f, f); chain = p.catch(() => {}); return p }
+
+const flush = () => inOrder(async () => {
   const pend = read<number[]>(PEND, [])
   const left: number[] = []
   for (const no of pend) { try { if (cards[no]) await push(cards[no]) } catch { left.push(no) } }
-  write(PEND, left)
+  write(PEND, left.filter((no) => cards[no]))
   return left.length === 0
-}
+})
 
 export async function pull() {
   await flush()
@@ -68,10 +72,12 @@ export function saveCard(c: Card, onState: (s: SaveState) => void) {
 }
 
 export async function removeCard(no: number) {
+  clearTimeout(timers[no])
   const { [no]: _gone, ...rest } = cards
   cards = rest
+  write(PEND, read<number[]>(PEND, []).filter((x) => x !== no))
   emit()
-  try { await fetch(`${URL_}/rest/v1/rpc/shem_delete_card`, { method: 'POST', headers: H, body: JSON.stringify({ p_no: no }) }) } catch { /* retried on next save */ }
+  await inOrder(async () => { try { await fetch(`${URL_}/rest/v1/rpc/shem_delete_card`, { method: 'POST', headers: H, body: JSON.stringify({ p_no: no }) }) } catch { /* offline */ } })
 }
 
 export async function askAI(body: { letters: string; words: string[]; draft?: string }) {
