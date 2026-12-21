@@ -1,13 +1,14 @@
 import data from './data/verses.json'
 
 export type Word = { v: string; c: string }
-export type Cell = { ch: string; word: number; verse: number }
+/** at: the place of the letter inside its word. */
+export type Cell = { ch: string; word: number; verse: number; at: number }
 export type Name = { no: number; letters: string; cells: Cell[]; words: Word[]; gematria: number }
 
 export const verses = data.verses as { ref: string; words: Word[] }[]
 export const sourceNote = `${data.source}, ${data.version}`
 
-const rows: Cell[][] = verses.map((v, vi) => v.words.flatMap((w, wi) => [...w.c].map((ch) => ({ ch, word: wi, verse: vi }))))
+const rows: Cell[][] = verses.map((v, vi) => v.words.flatMap((w, wi) => [...w.c].map((ch, at) => ({ ch, word: wi, verse: vi, at }))))
 
 const FINAL: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' }
 const TO_FINAL: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' }

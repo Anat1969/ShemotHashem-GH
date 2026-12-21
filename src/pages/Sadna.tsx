@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Field, go, nameOf, Rich, Sources, Tag, useCards } from '../ui'
+import { Field, go, nameOf, Sources, Tag, useCards } from '../ui'
+import { Flip } from '../card'
 import { EXAMPLES, names, todayNo } from '../names'
 import { askAI, removeCard, saveCard, type Card, type Origin, type SaveState } from '../cloud'
 
@@ -49,16 +50,9 @@ export default function Sadna({ arg }: { arg: string }) {
       </div>
     </section>
     <aside className="out">
-      <article className="card" aria-label="הכרטיס">
-        <small>שם {n.no} מתוך 72</small>
-        <div className="big heb">{n.letters}</div>
-        <h2>{c.segula || 'הסגולה תופיע כאן'}</h2>
-        {c.insight && <p><Rich text={c.insight} /></p>}
-        {c.action && <p className="do"><Rich text={c.action} /></p>}
-        <footer>{ORIGINS.find((o) => o.id === c.origin)?.label} · דמיון, לא הבטחה</footer>
-      </article>
+      <Flip no={n.no} card={c.segula || c.insight || c.action ? c : null} side="b" />
       <div className="acts">
-        <button className="btn ghost" onClick={() => print()}>הדפסה או שמירה כקובץ</button>
+        <a className="btn" href={`#/hafisa/${n.no}`}>לשחק ולהדפיס בחפיסה</a>
         {cards[n.no] && <button className="btn ghost" onClick={() => { removeCard(n.no); setC(blank); setState('idle') }}>מחיקה</button>}
       </div>
       <nav className="mine" aria-label="הכרטיסים שנכתבו">

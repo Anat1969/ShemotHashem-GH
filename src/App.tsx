@@ -7,12 +7,14 @@ import Arig from './pages/Arig'
 import Shem from './pages/Shem'
 import Sadna from './pages/Sadna'
 import Ktuvim from './pages/Ktuvim'
+import Hafisa from './pages/Hafisa'
 
 const TABS = [
   { id: 'open', label: 'פתיחה' },
   { id: 'arig', label: 'האריג' },
   { id: 'shem', label: 'החתך' },
   { id: 'sadna', label: 'הסדנה' },
+  { id: 'hafisa', label: 'החפיסה' },
   { id: 'ktuvim', label: 'כתובים' },
   { id: 'mekorot', label: 'מקורות' },
 ]
@@ -25,6 +27,7 @@ export default function App() {
     page === 'arig' ? <Arig arg={arg} /> :
     page === 'shem' ? <Shem arg={arg} /> :
     page === 'sadna' ? <Sadna arg={arg} /> :
+    page === 'hafisa' ? <Hafisa arg={arg} /> :
     page === 'ktuvim' ? <Ktuvim arg={arg} /> :
     page === 'mekorot' ? <Sources_ /> : <Cover />
   return <>
