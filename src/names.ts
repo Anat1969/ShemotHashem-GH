@@ -65,7 +65,7 @@ export function heb(n: number) {
 /** The question that leads the writing, built from where the letter sits in its word. Guidance, not content. */
 export function question(n: Name) {
   const k = Math.max(0, n.places.findIndex((p) => p !== 'אמצעית')) || (n.places[0] === 'אמצעית' ? 1 : 0)
-  const [ch, w] = [[...n.letters][k], n.words[k].c]
+  const [ch, w] = [n.cells[k].ch, n.words[k].c] // the letter as it stands in its word, not as the name writes it
   return n.places[k] === 'פותחת' ? `ה-${ch} פותחת את "${w}". מה אצלך עומד רגע לפני ההתחלה?`
     : n.places[k] === 'סוגרת' ? `ה-${ch} סוגרת את "${w}". מה נשאר אצלך אחרי שמשהו נגמר?`
     : `ה-${ch} יושבת בלב "${w}". במה את כבר בדרך, ועוד לא הגעת?`

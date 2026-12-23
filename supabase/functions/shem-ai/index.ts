@@ -92,7 +92,11 @@ Deno.serve(async (req) => {
   const words = (Array.isArray(b.words) ? b.words : []).slice(0, 3).map((w) => s(w, 30)).filter(Boolean)
   const PLACES = ['פותחת', 'אמצעית', 'סוגרת']
   const places = (Array.isArray(b.places) ? b.places : []).slice(0, 3).map((p) => String(p)).filter((p) => PLACES.includes(p))
-  const lines = words.map((w, i) => `האות ${[...letters][i]}${places.length === 3 ? `, ${places[i]} במילה` : ' מהמילה'} ${w}`)
+  // The name keeps a final form only at its own end; inside the source word the letter has the form of its place there.
+  const FIN: Record<string, string> = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' }
+  const REG: Record<string, string> = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }
+  const inWord = [...letters].map((ch, i) => { const r = REG[ch] ?? ch; return places[i] === 'סוגרת' ? FIN[r] ?? r : r })
+  const lines = words.map((w, i) => `האות ${inWord[i]}${places.length === 3 ? `, ${places[i]} במילה` : ' מהמילה'} ${w}`)
   const draft = s(b.draft, 600)
   if (!/^[א-ת]{3}$/.test(letters) || words.length !== 3) return json({ error: 'חסר שם או מילות מקור' }, 400)
 
@@ -111,6 +115,7 @@ ${avoid ? `שאלה שכבר נשאלה, אל תחזרי עליה ואל תשא�
 את המילה מעתיקים בדיוק כפי שניתנה, בלי ניקוד ובין מירכאות.
 כללים: עד 16 מילים בסך הכול. מילים פשוטות של יום יום. שאלה שאפשר לענות עליה במשפט אחד.
 בלי מילים מופשטות: תנועה, מרחב, עומק, אנרגיה, תהליך, מהות, מסע, שינוי. בלי "איך את מרגישה".
+עברית מדוברת וטבעית, כמו שחברה שואלת. לא "באיזו החלטה את בוחרת".
 לשון נקבה, מסתיימת בסימן שאלה, בלי כוכביות ובלי הבטחה.` : `הצירוף: <<<${letters}>>>
 מאין כל אות, לפי סדר הפסוקים: <<<${lines.join(' | ')}>>>
 ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו: <<<${draft}>>>` : ''}
@@ -130,7 +135,7 @@ ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו
         for (let i = 0; i < 3; i++) {
           const o = await run(key, user, ASK_SCHEMA, true)
           q = s(o?.question, 200).replace(/\*\*/g, '')
-          if (okQuestion(q, letters, words)) return json({ question: q, by: label })
+          if (okQuestion(q, inWord.join(''), words)) return json({ question: q, by: label })
         }
         throw new Error('שאלה לא ברורה')
       }
