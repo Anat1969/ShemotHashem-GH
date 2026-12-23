@@ -28,13 +28,14 @@ export default function Arig({ arg }: { arg: string }) {
     </section>
     <div className="under">
       <section className="all" aria-label="72 השמות">
-        {names.map((n) => <button key={n.no} className={`nm heb ${n.no === sel.no ? 'sel' : ''} ${n.no === lit ? 'lit' : ''} ${cards[n.no] ? 'has' : ''}`}
+        {names.map((n) => <button key={n.no} className={`nm heb ${n.no === sel.no ? 'sel' : ''} ${n.no === lit ? 'lit' : ''} ${cards[n.no] ? 'has' : ''} ${sel.kin.includes(n.no) ? 'kin' : ''}`}
           onMouseEnter={() => setHover(n.no)} onMouseLeave={() => setHover(null)} onClick={() => go(`/arig/${n.no}`)} title={`שם ${n.no}`}>{n.letters}</button>)}
       </section>
       <aside className="pick">
         <div className="big heb">{sel.letters}</div>
         <p className="meta">שם <b>{sel.no}</b> מתוך 72 · גימטריה <b>{sel.gematria}</b>{sel.no === todayNo() && <> · <mark>השם של היום</mark></>}</p>
         <Sources n={sel} />
+        <p className="meta kinline">{sel.kin.length ? <>אותן שלוש מילים גם ב: {sel.kin.map((k) => <a key={k} className="heb" href={`#/arig/${k}`}>{names[k - 1].letters}</a>)} · <b>ההבדל הוא מקום האות</b></> : 'השם היחיד על שלוש המילים האלה'}</p>
         <div className="acts">
           <a className="btn" href={`#/shem/${sel.no}`}>סרגל הזמן של השם</a>
           <a className="btn ghost" href={`#/sadna/${sel.no}`}>{cards[sel.no] ? 'הכרטיס שלי' : 'לכתוב כרטיס'}</a>
