@@ -299,3 +299,22 @@ td { padding: 10px 8px; vertical-align: top; box-shadow: inset 0 1px 0 var(--lin
 .nm.kin { box-shadow: inset 0 0 0 2px var(--guess); } .kinline a { margin-inline-end: 8px; font-size: 20px; text-decoration: none; color: var(--ink); background: var(--soft); padding: 0 6px; }
 .kf .nm-big small { display: block; font-family: "IBM Plex Sans Hebrew", sans-serif; font-size: .105em; font-weight: 400; letter-spacing: .04em; line-height: 1.2; margin-top: .9em; }
 .kf.a.hide .threads small { visibility: hidden; } .src li small b, .src li:nth-child(2) small b { color: var(--ink); font-weight: 600; font-size: inherit; }
+
+/* guidance: bordeaux is kept for leading the process, never for content */
+:root { --guide: #7B1E3A; --lead-h: 34px; }
+.leadbar { position: sticky; top: var(--topbar-h); z-index: 15; min-height: var(--lead-h); display: flex; align-items: center; gap: 6px 22px; flex-wrap: wrap; padding: 2px clamp(12px, 2.4vw, 32px); background: var(--guide); color: #fff; font-size: 13px; }
+.leadbar ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+.leadbar ol a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 12px; opacity: .6; }
+.leadbar ol i { font-style: normal; font-size: 11px; width: 1.6em; height: 1.6em; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
+.leadbar ol .on a { opacity: 1; background: #fff; color: var(--guide); font-weight: 600; } .leadbar ol .was a { opacity: .9; } .leadbar ol .was i { background: #fff; color: var(--guide); }
+.leadbar > span b, .leadbar .now b { font-weight: 600; font-size: 11px; letter-spacing: .06em; margin-inline-end: 7px; padding: 1px 6px; border: 1px solid rgba(255,255,255,.55); }
+.leadbar .now { margin-inline-start: auto; color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; } .leadbar a.now { text-decoration: underline; text-underline-offset: 3px; } .leadbar .now b { background: #fff; color: var(--guide); border-color: #fff; } .leadbar .now svg { width: 1.2em; height: 1.2em; }
+.page { min-height: calc(100vh - var(--topbar-h) - var(--lead-h)); padding-top: clamp(10px, 1.1vw, 14px); padding-bottom: 6px; }
+.who, .read aside { top: calc(var(--topbar-h) + var(--lead-h) + 16px); }
+.askq { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--guide); font-weight: 600; font-size: 15px; border-inline-start: 3px solid var(--guide); padding: 2px 10px; margin-bottom: 4px; }
+.askq svg { width: 1.1em; height: 1.1em; align-self: center; } .askq button { margin-inline-start: auto; background: none; border: 0; color: var(--guide); font: inherit; font-weight: 400; font-size: 12px; text-decoration: underline; cursor: pointer; padding: 0; }
+.levels { width: 100%; border-collapse: collapse; font-size: 16px; } .levels th { text-align: start; font-size: 12px; font-weight: 400; color: var(--mute); padding: 0 12px 6px; border-bottom: 1px solid var(--line); }
+.levels td { padding: 11px 12px; border-bottom: 1px solid var(--line); } .levels td:first-child { width: 7.5em; } .levels td:nth-child(2) { font-weight: 600; color: var(--c); } .levels .lv-fact td:nth-child(2) { color: var(--ink); } .levels .tag { font-size: 13px; padding: 4px 10px; }
+.room span { grid-row: 1; align-self: end; } .room em { grid-row: 2; grid-column: 2; font-style: normal; font-size: 12px; color: var(--guide); font-weight: 600; }
+@media (max-width: 860px) { .leadbar ol li:not(.on) { display: none; } .leadbar { font-size: 12px; gap: 4px 12px; } .leadbar .now { margin-inline-start: 0; } }
+@media print { .leadbar { display: none; } }

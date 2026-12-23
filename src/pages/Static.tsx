@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Custom, Legend, Tag } from '../ui'
+import { Custom, Tag, useCards, usePrinted } from '../ui'
+import { WRITINGS } from '../data/writings'
 import { names, todayNo, weave, sourceNote, type Level, TRIPLES } from '../names'
 
 /** The cover art: the weave itself, with one column lit at a time. Built from the data. */
@@ -34,8 +35,17 @@ const MAP = [
   { href: '#/mekorot', name: 'מקורות', to: 'לאמון', text: 'מה נבדק, איך, וכמה אפשר לסמוך על כל טענה.' },
 ]
 
+const LV: { l: Level; what: string; where: string }[] = [
+  { l: 'fact', what: 'אפשר לספור ולבדוק', where: 'האריג, וצד א של כל קלף' },
+  { l: 'reading', what: 'מסורת עם מקור', where: 'סרגל הזמן, התחנה של שנת 1100' },
+  { l: 'guess', what: 'סביר, לא אומת', where: 'נקודת המבט מ-2003' },
+  { l: 'imagine', what: 'נכתב עכשיו, בידי אדם או בינה', where: 'הסדנה, וצד ב של כל קלף' },
+]
+
 export function Open() {
   const t = names[todayNo() - 1]
+  const w = Object.keys(useCards()).length, pr = usePrinted().length
+  const have: Record<string, string> = { 'האריג': '72 שמות', 'סרגל הזמן': '4 תחנות', 'הסדנה': `${w} מתוך 72 נכתבו`, 'החפיסה': `${pr} מתוך 72 הודפסו`, 'כתובים': `${WRITINGS.length} כתובים`, 'מקורות': `${CLAIMS.length} טענות` }
   return <div className="open">
     <section className="lead">
       <p className="eyebrow">למה ואיך</p>
@@ -52,11 +62,14 @@ export function Open() {
         <li className="rev"><b>הפוך</b><span>פסוק כ נקרא מהסוף.</span></li>
         <li><b>ישר</b><span>פסוק כא נקרא מההתחלה.</span></li>
       </ol>
-      <Legend />
+      <table className="levels">
+        <thead><tr><th>רמת ידע</th><th>מה זה</th><th>איפה כאן</th></tr></thead>
+        <tbody>{LV.map((r) => <tr key={r.l} className={`lv-${r.l}`}><td><Tag level={r.l} /></td><td>{r.what}</td><td>{r.where}</td></tr>)}</tbody>
+      </table>
     </section>
     <section className="map">
       <a className="today" href={`#/shem/${t.no}`}><small>השם של היום, לפי היום בשנה</small><b className="heb">{t.letters}</b><span>שם {t.no}</span></a>
-      {MAP.map((m) => <a key={m.name} href={m.href} className="room"><b>{m.name}</b><small>{m.to}</small><span>{m.text}</span></a>)}
+      {MAP.map((m) => <a key={m.name} href={m.href} className="room"><b>{m.name}</b><small>{m.to}</small><span>{m.text}</span><em>{have[m.name]}</em></a>)}
     </section>
   </div>
 }

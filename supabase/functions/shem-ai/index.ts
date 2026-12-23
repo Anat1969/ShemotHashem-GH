@@ -1,4 +1,4 @@
-// shem-ai: proposes a card (segula, insight, action) for one of the 72 names, from the three source words only.
+// shem-ai: with mode 'ask' returns one leading question; otherwise proposes a card (segula, insight, action) for one of the 72 names, from the three source words only.
 // The output is imagination and is shown as such. Free Gemini first, Claude only as a fallback. JSON out, rate limited.
 import Anthropic from 'npm:@anthropic-ai/sdk'
 
@@ -26,6 +26,7 @@ const SCHEMA = {
   type: 'object', additionalProperties: false, required: ['segula', 'insight', 'action'],
   properties: { segula: { type: 'string' }, insight: { type: 'string' }, action: { type: 'string' } },
 }
+const ASK_SCHEMA = { type: 'object', additionalProperties: false, required: ['question'], properties: { question: { type: 'string' } } }
 const toGemini = (s: Record<string, unknown>): Record<string, unknown> => {
   const out: Record<string, unknown> = { type: String(s.type).toUpperCase() }
   if (s.required) out.required = s.required
@@ -34,7 +35,7 @@ const toGemini = (s: Record<string, unknown>): Record<string, unknown> => {
 }
 const MODELS = [...new Set([Deno.env.get('GEMINI_MODEL') ?? 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])]
 
-async function viaGemini(key: string, user: string) {
+async function viaGemini(key: string, user: string, schema: Record<string, unknown>) {
   let last: unknown
   for (const model of MODELS) {
     try {
@@ -43,7 +44,7 @@ async function viaGemini(key: string, user: string) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: STYLE }] },
           contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { responseMimeType: 'application/json', responseSchema: toGemini(SCHEMA), temperature: 0.8 },
+          generationConfig: { responseMimeType: 'application/json', responseSchema: toGemini(schema), temperature: 0.8 },
         }),
         signal: AbortSignal.timeout(25000),
       })
@@ -59,11 +60,11 @@ async function viaGemini(key: string, user: string) {
   throw last
 }
 
-async function viaClaude(key: string, user: string) {
+async function viaClaude(key: string, user: string, schema: Record<string, unknown>) {
   const client = new Anthropic({ apiKey: key })
   const response = await client.messages.create({
     model: 'claude-sonnet-5-5', max_tokens: 2500, system: STYLE,
-    output_config: { format: { type: 'json_schema', schema: SCHEMA } },
+    output_config: { format: { type: 'json_schema', schema } },
     messages: [{ role: 'user', content: user }],
   } as never)
   return JSON.parse((response.content as { type: string; text?: string }[]).filter((b) => b.type === 'text').map((b) => b.text ?? '').join(''))
@@ -90,7 +91,13 @@ Deno.serve(async (req) => {
   const draft = s(b.draft, 600)
   if (!/^[א-ת]{3}$/.test(letters) || words.length !== 3) return json({ error: 'חסר שם או מילות מקור' }, 400)
 
-  const user = `הצירוף: <<<${letters}>>>
+  const ask = b.mode === 'ask'
+  const user = ask ? `הצירוף: <<<${letters}>>>
+מאין כל אות, לפי סדר הפסוקים: <<<${lines.join(' | ')}>>>
+
+אל תכתבי כרטיס. כתבי שאלה אחת בלבד, בשדה question, שתוביל את הכותבת לכתוב את התובנה בעצמה.
+השאלה נשענת על אות אחת ועל מקומה במילה, ופונה אל החיים שלה היום.
+עד 18 מילים, בלשון נקבה, מסתיימת בסימן שאלה, בלי כוכביות ובלי הבטחה.` : `הצירוף: <<<${letters}>>>
 מאין כל אות, לפי סדר הפסוקים: <<<${lines.join(' | ')}>>>
 ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו: <<<${draft}>>>` : ''}
 
@@ -103,7 +110,8 @@ ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו
   for (const [label, key, run] of [['gemini', Deno.env.get('GEMINI_API_KEY')?.trim(), viaGemini], ['claude', Deno.env.get('ANTHROPIC_API_KEY')?.trim(), viaClaude]] as const) {
     if (!key) continue
     try {
-      const out = await run(key, user)
+      const out = await run(key, user, ask ? ASK_SCHEMA : SCHEMA)
+      if (ask) { if (!out?.question) throw new Error('תשובה חסרה'); return json({ question: s(out.question, 200).replace(/\*\*/g, ''), by: label }) }
       if (!out?.segula || !out?.insight || !out?.action) throw new Error('תשובה חסרה')
       return json({ segula: s(out.segula, 120), insight: s(out.insight, 700), action: s(out.action, 500), by: label })
     } catch (err) {

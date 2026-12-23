@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Custom, useRoute } from './ui'
+import { Custom, Lead, useRoute } from './ui'
 import { pull } from './cloud'
 import { todayNo } from './names'
 import { Cover, Open, Sources_ } from './pages/Static'
@@ -36,6 +36,7 @@ export default function App() {
       <nav>{TABS.map((t) => <a key={t.id} href={`#/${t.id}${t.id === 'shem' || t.id === 'sadna' ? `/${/^\d+$/.test(arg) ? arg : todayNo()}` : ''}`} className={page === t.id ? 'on' : ''}>{t.label}</a>)}</nav>
       {Custom('ai-menu', { chat: 'https://claude.ai/code/session_018qeN19sqR4smY5ZWyjqiLW' })}
     </header>
+    <Lead page={page} arg={arg} />
     <main className={`page p-${page || 'cover'}`}>{body}</main>
   </>
 }
