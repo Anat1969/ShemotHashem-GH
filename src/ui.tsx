@@ -61,3 +61,31 @@ export function Field({ label, value, onChange, rows = 2, max }: { label: string
 }
 
 export const Custom = (tag: string, props: Record<string, unknown>, children?: ReactNode) => createElement(tag, props, children)
+
+/** The guide strip. Bordeaux is kept for guidance only: where am I, what is there, what is missing, what now. */
+const PATH = [{ id: 'see', label: 'להבין', href: '#/arig' }, { id: 'write', label: 'לכתוב', href: '#/sadna' }, { id: 'play', label: 'לשחק', href: '#/hafisa' }, { id: 'print', label: 'להדפיס', href: '#/hafisa' }]
+export function Lead({ page, arg }: { page: string; arg: string }) {
+  const cards = useCards(), printed = usePrinted()
+  if (!page) return null
+  const done = Object.keys(cards).map(Number)
+  const next = names.find((n) => !cards[n.no]) ?? names[0]
+  const n = nameOf(arg, next.no), c = cards[n.no]
+  const toPrint = done.filter((no) => !printed.includes(no)).length
+  const writeNext = { t: `לכתוב את ${next.letters}`, href: `#/sadna/${next.no}` }
+  const forName = c ? writeNext : { t: `לכתוב כרטיס ל-${n.letters}`, href: `#/sadna/${n.no}` }
+  const FIELDS = [['segula', 'סגולה'], ['insight', 'תובנה'], ['action', 'פעולה']] as const
+  const got = FIELDS.filter(([k]) => c?.[k]?.trim()).map(([, l]) => l), lack = FIELDS.filter(([k]) => !c?.[k]?.trim()).map(([, l]) => l)
+  const v: { at: number; has: string; miss: string; now: { t: string; href?: string } } =
+    page === 'open' ? { at: 0, has: `72 שמות · ${done.length} כרטיסים`, miss: `${72 - done.length} כרטיסים`, now: done.length ? writeNext : { t: 'לראות איך נבנה שם', href: '#/arig' } } :
+    page === 'arig' ? { at: 0, has: `שם ${n.no}, ומקום כל אות`, miss: c ? 'כלום' : 'כרטיס לשם הזה', now: forName } :
+    page === 'shem' ? { at: 0, has: 'ארבע תחנות בזמן', miss: c ? 'כלום' : 'התחנה של היום: הכרטיס שלך', now: forName } :
+    page === 'sadna' ? { at: 1, has: ['שם', ...got].join(', '), miss: lack.join(', ') || 'כלום, הכרטיס מלא', now: lack.includes('תובנה') ? { t: 'לענות לשאלה שבצעד 3' } : lack.length ? { t: `להשלים ${lack[0]}` } : { t: 'לשחק בקלף', href: `#/hafisa/${n.no}` } } :
+    page === 'hafisa' ? { at: toPrint ? 3 : 2, has: `${done.length} כתובים · ${printed.length} הודפסו`, miss: `${72 - done.length} לכתיבה · ${toPrint} להדפסה`, now: toPrint ? { t: 'לבחור "הכתובים" ולהדפיס' } : writeNext } :
+    page === 'ktuvim' ? { at: 0, has: 'כתבות, מאמרים, מסות, יצירות', miss: 'כלום', now: { t: 'לבדוק במקורות', href: '#/mekorot' } } :
+    { at: 0, has: 'שלוש טענות נספרות', miss: 'נוסח הספר מ-2003 לא נבדק', now: writeNext }
+  return <aside className="leadbar" aria-label="הנחיה: איפה אני ומה עכשיו">
+    <ol>{PATH.map((p, i) => <li key={p.id} className={i === v.at ? 'on' : i < v.at ? 'was' : ''}><a href={p.href}><i>{i + 1}</i>{p.label}</a></li>)}</ol>
+    <span><b>יש</b>{v.has}</span><span><b>חסר</b>{v.miss}</span>
+    {v.now.href ? <a className="now" href={v.now.href}><b>עכשיו</b>{v.now.t}<Ic k="step" /></a> : <span className="now"><b>עכשיו</b>{v.now.t}</span>}
+  </aside>
+}
