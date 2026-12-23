@@ -35,7 +35,7 @@ export default function Sadna({ arg }: { arg: string }) {
   }
   const another = async () => {
     setQBusy(true); setErr('')
-    try { setQ(await askQuestion({ letters: n.letters, words: n.words.map((w) => w.v), places: n.places })) } catch (e) { setErr((e as Error).message) }
+    try { setQ(await askQuestion({ letters: n.letters, words: n.words.map((w) => w.v), places: n.places, avoid: q ?? question(n) })) } catch (e) { setErr((e as Error).message) }
     setQBusy(false)
   }
   const mineFirst = c.origin !== 'ai' && c.insight.trim() !== ''

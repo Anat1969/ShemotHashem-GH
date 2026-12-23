@@ -80,7 +80,7 @@ export async function removeCard(no: number) {
   await inOrder(async () => { try { await fetch(`${URL_}/rest/v1/rpc/shem_delete_card`, { method: 'POST', headers: H, body: JSON.stringify({ p_no: no }) }) } catch { /* offline */ } })
 }
 
-export async function askQuestion(body: { letters: string; words: string[]; places: string[] }) {
+export async function askQuestion(body: { letters: string; words: string[]; places: string[]; avoid?: string }) {
   const r = await fetch(`${URL_}/functions/v1/shem-ai`, { method: 'POST', headers: H, body: JSON.stringify({ ...body, mode: 'ask' }) })
   const j = await r.json().catch(() => ({}))
   if (!r.ok || !j.question) throw new Error(j.error || 'הבינה לא זמינה כרגע')
