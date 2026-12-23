@@ -22,7 +22,7 @@ export default function Sadna({ arg }: { arg: string }) {
   const set = (patch: Partial<Card>) => { const next = { ...c, ...patch }; setC(next); saveCard(next, setState) }
   const suggest = async () => {
     setBusy(true); setErr('')
-    try { const o = await askAI({ letters: n.letters, words: n.words.map((w) => w.v), draft: [c.segula, c.insight].filter(Boolean).join(' ') })
+    try { const o = await askAI({ letters: n.letters, words: n.words.map((w) => w.v), places: n.places, draft: [c.segula, c.insight].filter(Boolean).join(' ') })
       const lines = (t: string) => t.replace(/([.?])\s+/g, '$1\n').trim()
       set({ segula: o.segula.replace(/\*\*/g, ''), insight: lines(o.insight), action: lines(o.action), origin: 'ai' }); setFlash(true); setTimeout(() => setFlash(false), 1600) }
     catch (e) { setErr((e as Error).message) }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Custom, Legend, Tag } from '../ui'
-import { names, todayNo, weave, sourceNote, type Level } from '../names'
+import { names, todayNo, weave, sourceNote, type Level, TRIPLES } from '../names'
 
 /** The cover art: the weave itself, with one column lit at a time. Built from the data. */
 function WeaveArt() {
@@ -64,15 +64,16 @@ export function Open() {
 const CLAIMS: { level: Level; claim: string; how: string; trust: number; href?: string; src?: string }[] = [
   { level: 'fact', claim: 'בשמות יד, יט עד כא, יש 72 אותיות בכל פסוק.', how: `האפליקציה סופרת בכל בנייה, ונכשלת אם המספר שונה. הנוסח: ${sourceNote}.`, trust: 5, href: 'https://www.sefaria.org.il/Exodus.14.19-21', src: 'ספריא' },
   { level: 'fact', claim: 'קריאה ישר, הפוך, ישר נותנת 72 צירופים, והצירוף ה-61 הוא ומב.', how: 'מחושב כאן מהנוסח, ולא מועתק מרשימה.', trust: 5 },
+  { level: 'fact', claim: `ל-72 השמות יש רק ${TRIPLES} שלישיות מילים. כמה שמות יושבים על אותן שלוש מילים.`, how: 'נספר כאן מהנוסח. לכן המילים לבדן לא מבחינות בין שם לשם, ורק מקום האות במילה מבחין.', trust: 5 },
   { level: 'reading', claim: 'השיטה מיוחסת לרש"י על סוכה מה ע"א, ומופיעה בספר הבהיר ובזוהר לפרשת בשלח.', how: 'נשען על מקורות משניים. את נוסח רש"י עצמו לא שלפנו.', trust: 4, href: 'https://en.wikipedia.org/wiki/Shem_HaMephorash', src: 'ויקיפדיה, השם המפורש' },
   { level: 'reading', claim: 'רשימה של סגולה אחת לכל שם התפשטה מספרו של יהודה ברג, 72 השמות (2003).', how: 'קיום הספר אומת. 72 הכותרות נשלפו מאתר מרכז הקבלה, והאותיות שלהן תואמות לשמות המחושבים כאן. את נוסח הספר עצמו לא שלפנו.', trust: 3, href: 'https://www.publishersweekly.com/9781571891358', src: 'ביקורת על הספר' },
   { level: 'guess', claim: 'רוב חפיסות הקלפים בעברית נשענות על הרשימה הזו, עם תוספות של המחברת.', how: 'הנחה שלנו. לא נבדק מול החפיסות.', trust: 2 },
-  { level: 'imagine', claim: 'הכרטיסים שבסדנה, כולל שלוש הדוגמאות וההצעות של הבינה.', how: 'נכתבו עכשיו, מתוך שלוש מילות המקור. אין להם מקור קדום, והם לא מבטיחים דבר.', trust: 1 },
+  { level: 'imagine', claim: 'הכרטיסים שבסדנה, כולל שלוש הדוגמאות וההצעות של הבינה.', how: 'נכתבו עכשיו, מתוך שלוש מילות המקור ומקום האות בכל מילה. אין להם מקור קדום, והם לא מבטיחים דבר.', trust: 1 },
 ]
 
 export function Sources_() {
   return <div className="mek">
-    <header><p className="eyebrow">איך זה נבדק</p><h1>שתי טענות נספרות, <mark>ארבע נשענות על אחרים</mark></h1></header>
+    <header><p className="eyebrow">איך זה נבדק</p><h1>שלוש טענות נספרות, <mark>ארבע נשענות על אחרים</mark></h1></header>
     <table>
       <thead><tr><th>רמה</th><th>הטענה</th><th>איך נבדק</th><th>כמה לסמוך</th></tr></thead>
       <tbody>{CLAIMS.map((c, i) => <tr key={i}>

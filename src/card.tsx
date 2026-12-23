@@ -35,9 +35,9 @@ const Foot = ({ n, children }: { n: Name; children: React.ReactNode }) => <foote
 export function FaceA({ n, hide }: { n: Name; hide?: boolean }) {
   return <div className={`kf a ${hide ? 'hide' : ''}`}>
     <header><Index n={n} /><span className="lv"><Ic k="count" />עובדה</span></header>
-    <div className="nm-big heb">{n.letters}</div>
+    <div className="nm-big heb">{n.letters}{n.kin.length > 0 && <small>אותן מילים: {[n.no, ...n.kin].sort((a, b) => a - b).map(heb).join(' · ')}</small>}</div>
     <ol className="threads">{n.cells.map((_, i) => <li key={i} className={i === 1 ? 'rev' : ''}>
-      <i className="heb">{n.letters[i]}</i><Lit n={n} i={i} /><small>{i === 1 ? 'מהסוף · ' : ''}{VERSE[i]}<Ic k={ROW[i]} /></small>
+      <i className="heb">{n.letters[i]}</i><Lit n={n} i={i} /><small>{n.places[i]} · {VERSE[i]}<Ic k={ROW[i]} /></small>
     </li>)}</ol>
     <Foot n={n}><span>גימטריה {n.gematria}</span><span className="pos"><i style={{ insetInlineStart: `${((n.no - 1) / 71) * 100}%` }} /></span></Foot>
   </div>

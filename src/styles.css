@@ -294,3 +294,8 @@ td { padding: 10px 8px; vertical-align: top; box-shadow: inset 0 1px 0 var(--lin
 .p-shem .who .big { font-size: clamp(56px, 7vw, 96px); }
 
 .src .w .took { font-size: inherit; font-weight: 700; background: linear-gradient(transparent 58%, var(--marker) 58%); }
+
+/* names woven from the same three words */
+.nm.kin { box-shadow: inset 0 0 0 2px var(--guess); } .kinline a { margin-inline-end: 8px; font-size: 20px; text-decoration: none; color: var(--ink); background: var(--soft); padding: 0 6px; }
+.kf .nm-big small { display: block; font-family: "IBM Plex Sans Hebrew", sans-serif; font-size: .105em; font-weight: 400; letter-spacing: .04em; line-height: 1.2; margin-top: .9em; }
+.kf.a.hide .threads small { visibility: hidden; } .src li small b, .src li:nth-child(2) small b { color: var(--ink); font-weight: 600; font-size: inherit; }
