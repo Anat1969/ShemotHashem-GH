@@ -35,9 +35,10 @@ const toGemini = (s: Record<string, unknown>): Record<string, unknown> => {
 }
 const MODELS = [...new Set([Deno.env.get('GEMINI_MODEL') ?? 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])]
 
-async function viaGemini(key: string, user: string, schema: Record<string, unknown>) {
+// A question must come back fast, so it tries the light model first and waits less for each.
+async function viaGemini(key: string, user: string, schema: Record<string, unknown>, fast = false) {
   let last: unknown
-  for (const model of MODELS) {
+  for (const model of fast ? [...new Set(['gemini-flash-lite-latest', ...MODELS])] : MODELS) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -46,7 +47,7 @@ async function viaGemini(key: string, user: string, schema: Record<string, unkno
           contents: [{ role: 'user', parts: [{ text: user }] }],
           generationConfig: { responseMimeType: 'application/json', responseSchema: toGemini(schema), temperature: 0.8 },
         }),
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(fast ? 7000 : 14000),
       })
       if (!r.ok) throw Object.assign(new Error(`Gemini ${model} ${r.status}`), { status: r.status })
       const j = await r.json()
@@ -60,7 +61,7 @@ async function viaGemini(key: string, user: string, schema: Record<string, unkno
   throw last
 }
 
-async function viaClaude(key: string, user: string, schema: Record<string, unknown>) {
+async function viaClaude(key: string, user: string, schema: Record<string, unknown>, _fast = false) {
   const client = new Anthropic({ apiKey: key })
   const response = await client.messages.create({
     model: 'claude-sonnet-5-5', max_tokens: 2500, system: STYLE,
@@ -71,6 +72,10 @@ async function viaClaude(key: string, user: string, schema: Record<string, unkno
 }
 
 const s = (v: unknown, n: number) => String(v ?? '').replace(/[<>]{3,}/g, '').slice(0, n).trim()
+const VAGUE = /תנועה|מרחב|עומק|עמוק|אנרגי|תהליך|מהות|מסע|מרגישה|מכריע|חפץ|רהיט/
+const bare = (w: string) => w.replace(/[\u0591-\u05C7]/g, '')
+const okQuestion = (q: string, letters: string, words: string[]) =>
+  q.endsWith('?') && q.split(/\s+/).length <= 18 && !VAGUE.test(q) && [...letters].some((ch) => q.includes(`ה-${ch} `)) && words.some((w) => q.includes(bare(w)))
 const hits: number[] = []
 
 Deno.serve(async (req) => {
@@ -92,12 +97,21 @@ Deno.serve(async (req) => {
   if (!/^[א-ת]{3}$/.test(letters) || words.length !== 3) return json({ error: 'חסר שם או מילות מקור' }, 400)
 
   const ask = b.mode === 'ask'
+  const avoid = s(b.avoid, 200)
   const user = ask ? `הצירוף: <<<${letters}>>>
 מאין כל אות, לפי סדר הפסוקים: <<<${lines.join(' | ')}>>>
+${avoid ? `שאלה שכבר נשאלה, אל תחזרי עליה ואל תשאלי על אותו דבר: <<<${avoid}>>>` : ''}
 
-אל תכתבי כרטיס. כתבי שאלה אחת בלבד, בשדה question, שתוביל את הכותבת לכתוב את התובנה בעצמה.
-השאלה נשענת על אות אחת ועל מקומה במילה, ופונה אל החיים שלה היום.
-עד 18 מילים, בלשון נקבה, מסתיימת בסימן שאלה, בלי כוכביות ובלי הבטחה.` : `הצירוף: <<<${letters}>>>
+אל תכתבי כרטיס. כתבי שאלה אחת בלבד, בשדה question.
+מבנה חובה, שני משפטים קצרים. הראשון קובע עובדה על אות אחת מהצירוף ועל מקומה במילה שלה. השני שואל על מעשה, החלטה, שיחה או הרגל אחד בחיים של הכותבת היום. לא על חפצים, רהיטים או סידור הבית.
+דוגמאות לסגנון, לא להעתקה:
+ה-ו פותחת את "ויסע". איזה צעד קטן את דוחה כבר שבוע?
+ה-ל יושבת בלב "הלילה". מה קורה אצלך עכשיו, בלי שאיש רואה?
+ה-ט סוגרת את "ויט". מה כדאי לך להניח מהיד היום?
+את המילה מעתיקים בדיוק כפי שניתנה, בלי ניקוד ובין מירכאות.
+כללים: עד 16 מילים בסך הכול. מילים פשוטות של יום יום. שאלה שאפשר לענות עליה במשפט אחד.
+בלי מילים מופשטות: תנועה, מרחב, עומק, אנרגיה, תהליך, מהות, מסע, שינוי. בלי "איך את מרגישה".
+לשון נקבה, מסתיימת בסימן שאלה, בלי כוכביות ובלי הבטחה.` : `הצירוף: <<<${letters}>>>
 מאין כל אות, לפי סדר הפסוקים: <<<${lines.join(' | ')}>>>
 ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו: <<<${draft}>>>` : ''}
 
@@ -110,8 +124,17 @@ ${draft ? `מה שהכותבת כבר ניסחה, כדאי להמשיך ממנו
   for (const [label, key, run] of [['gemini', Deno.env.get('GEMINI_API_KEY')?.trim(), viaGemini], ['claude', Deno.env.get('ANTHROPIC_API_KEY')?.trim(), viaClaude]] as const) {
     if (!key) continue
     try {
-      const out = await run(key, user, ask ? ASK_SCHEMA : SCHEMA)
-      if (ask) { if (!out?.question) throw new Error('תשובה חסרה'); return json({ question: s(out.question, 200).replace(/\*\*/g, ''), by: label }) }
+      if (ask) {
+        // A vague question is worse than none: try up to three times for one that keeps the form.
+        let q = ''
+        for (let i = 0; i < 3; i++) {
+          const o = await run(key, user, ASK_SCHEMA, true)
+          q = s(o?.question, 200).replace(/\*\*/g, '')
+          if (okQuestion(q, letters, words)) return json({ question: q, by: label })
+        }
+        throw new Error('שאלה לא ברורה')
+      }
+      const out = await run(key, user, SCHEMA)
       if (!out?.segula || !out?.insight || !out?.action) throw new Error('תשובה חסרה')
       return json({ segula: s(out.segula, 120), insight: s(out.insight, 700), action: s(out.action, 500), by: label })
     } catch (err) {
